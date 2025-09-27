@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Adsterra Ad Test with Button</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        #adButton {
+            padding: 15px 30px;
+            font-size: 18px;
+            color: white;
+            background-color: #28a745; /* Changed button color */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #adButton:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>নতুন Adsterra বিজ্ঞাপন পরীক্ষার পেজ</h1>
+    <p>নিচের বাটনে ক্লিক করলে নতুন বিজ্ঞাপনটি লোড হবে।</p>
+
+    <!-- এই বাটনে ক্লিক করলে বিজ্ঞাপন দেখাবে -->
+    <button id="adButton">নতুন বিজ্ঞাপন লোড করুন (Load New Ad)</button>
+
+    <script type="text/javascript">
+        // বাটনটিকে সিলেক্ট করা হলো
+        const adButton = document.getElementById('adButton');
+
+        // বাটনে ক্লিক করলে কী হবে তা এখানে বলা হয়েছে
+        adButton.addEventListener('click', function() {
+            // একটি নতুন script ট্যাগ তৈরি করা হচ্ছে
+            const adScript = document.createElement('script');
+            
+            // script ট্যাগের অ্যাট্রিবিউট সেট করা হচ্ছে (আপনার দেওয়া নতুন কোড)
+            adScript.type = 'text/javascript';
+            adScript.src = '//pl27733599.revenuecpmgate.com/99/1e/11/991e11a266d24e1e889d6a50c693664d.js';
+            
+            // script ট্যাগটিকে HTML ডকুমেন্টের head অংশে যুক্ত করা হচ্ছে
+            document.head.appendChild(adScript);
+            
+            // ব্যবহারকারীকে জানানো হচ্ছে যে বিজ্ঞাপন লোড করার চেষ্টা করা হয়েছে
+            this.innerText = 'Ad Loading... Please Wait';
+            this.disabled = true; // একবার ক্লিক করার পর বাটনটি ডিজেবল হয়ে যাবে
+            console.log('New ad script loaded by button click.');
+        });
+    </script>
+
+</body>
+</html>
